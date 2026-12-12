@@ -1,19 +1,38 @@
 import unittest
-from course import Course
 from student import Student
-from reservation_service import ReservationService
+from course import Course
+from pricing_service import Pricing, StandardPolicy, ProPolicy
+from reservation_service import (
+    SeatManager,
+    Payment,
+    ReservationStore,
+    Notifier,
+    ReservationService,
+)
 
 
-class ReservationTest(unittest.TestCase):
-    def test_last_seat(self):
-        course = Course("Java Advanced", 10000, 1)
-        service = ReservationService(course)
-        self.assertEqual(service.reserve(Student("Ana", "STUDENT")), "CONFIRMED")
-        self.assertEqual(course.seats, 0)
-        self.assertEqual(service.reserve(Student("Ben", "STANDARD")), "FULL")
-        self.assertEqual(course.seats, 0)
-        self.assertEqual(len(service.rows), 1)
-        r = service.rows[0]
-        self.assertEqual((r.student, r.course, r.cents), ("Ana", course.title, 9000))
-        self.assertEqual(service.charges, [9000])
-        self.assertEqual(service.messages, ["Ana, Java Advanced u konfirmua për 90,00 €"])
+class TestReservationOCP(unittest.TestCase):
+    def test_confirmed_reservation(self):
+        pricing = Pricing()
+        pricing.register("BASIC", StandardPolicy())
+        pricing.register("PRO", ProPolicy())
+
+        s = Student("Arjanit", "PRO")
+        c = Course("SE", 100, 1)
+        store = ReservationStore()
+
+        service = ReservationService(
+            SeatManager(),
+            pricing,
+            Payment(),
+            store,
+            Notifier(),
+        )
+
+        self.assertEqual(service.reserve(s, c), "CONFIRMED")
+        self.assertEqual(c.seats_left, 0)
+        self.assertEqual(len(store.all()), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

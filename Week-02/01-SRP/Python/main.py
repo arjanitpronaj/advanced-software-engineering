@@ -1,17 +1,24 @@
-from course import Course
 from student import Student
-from reservation_service import ReservationService
+from course import Course
+from reservation_service import (
+    SeatManager,
+    Pricing,
+    Payment,
+    ReservationStore,
+    Notifier,
+    ReservationService,
+)
 
+student = Student("Arjanit", "PRO")
+course = Course("Software Engineering", 100, 3)
 
-def main():
-    course = Course("Java Advanced", 10000, 1)
-    service = ReservationService(course)
-    print("Ana", service.reserve(Student("Ana", "STUDENT")))
-    print("Ben", service.reserve(Student("Ben", "STANDARD")))
-    print(service.messages[0])
-    print("Pagesat në centë", service.charges)
-    print("Vende të lira", course.seats)
+service = ReservationService(
+    SeatManager(),
+    Pricing(),
+    Payment(),
+    ReservationStore(),
+    Notifier(),
+)
 
-
-if __name__ == "__main__":
-    main()
+status = service.reserve(student, course)
+print("Rezultati:", status)

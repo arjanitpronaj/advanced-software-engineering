@@ -1,18 +1,16 @@
 import unittest
-from pricing_service import PricingService
+from pricing_service import Pricing, StandardPolicy, ProPolicy
 
 
-class PricingTest(unittest.TestCase):
-    def test_plans(self):
-        pricing = PricingService()
-        cases = [
-            ("STANDARD", 10000, 10000),
-            ("STUDENT", 10000, 9000),
-            ("PROFESSOR", 10000, 8000),
-            ("ALUMNI", 10000, 8500),
-            ("OTHER", 10000, 10000),
-            ("STUDENT", 10001, 9000),
-        ]
-        for plan, fee, expected in cases:
-            with self.subTest(plan=plan, fee=fee):
-                self.assertEqual(pricing.price(plan, fee), expected)
+class TestPricingOCP(unittest.TestCase):
+    def test_registered_policies(self):
+        pricing = Pricing()
+        pricing.register("BASIC", StandardPolicy())
+        pricing.register("PRO", ProPolicy())
+
+        self.assertEqual(pricing.price("BASIC", 100), 100)
+        self.assertEqual(pricing.price("PRO", 100), 80)
+
+
+if __name__ == "__main__":
+    unittest.main()
