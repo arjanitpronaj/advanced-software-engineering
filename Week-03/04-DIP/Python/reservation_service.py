@@ -1,17 +1,16 @@
 from booking import Booking
-from administration import Administration
 from course import Course
 from memory_store import MemoryStore
-from card import Card
+from payment_port import PaymentPort
 from pricing import Pricing
 from reservation import Reservation
 from seats import Seats
 from sms import Sms
 
 
-class ReservationService(Booking, Administration):
-    def __init__(self):
-        self.payment = Card()
+class ReservationService(Booking):
+    def __init__(self, payment: PaymentPort):
+        self.payment = payment
         self.course = Course()
         self.pricing = Pricing()
         self.seats = Seats()
@@ -29,11 +28,3 @@ class ReservationService(Booking, Administration):
         self.store.save(row)
         self.notifier.send(row)
         return "CONFIRMED"
-
-    def count(self):
-        return self.store.count()
-
-    def add_seats(self, number):
-        if number <= 0:
-            raise ValueError("Kapacitet i pavlefshëm")
-        self.course.seats += number

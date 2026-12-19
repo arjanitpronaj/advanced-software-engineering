@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 
 
-class Administration(ABC):
+class AdminPortal(ABC):
     @abstractmethod
     def add_seats(self, number):
         ...

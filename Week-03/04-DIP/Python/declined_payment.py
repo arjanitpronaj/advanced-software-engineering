@@ -1,6 +1,6 @@
 from payment_port import PaymentPort
 
 
-class Voucher(PaymentPort):
+class DeclinedPayment(PaymentPort):
     def charge(self, cents: int) -> bool:
-        return cents > 0
+        return False
