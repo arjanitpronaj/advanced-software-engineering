@@ -44,7 +44,7 @@ class Builder:
     def priority(self, value):
         self._priority = value
         return self
-
+#validation
     def build(self):
         if blank(self.student) or blank(self.course):
             raise ValueError("Mungon studenti ose kursi")
