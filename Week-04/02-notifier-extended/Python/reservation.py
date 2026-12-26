@@ -12,6 +12,10 @@ class Reservation:
     priority: bool
 
 
+def blank(value):
+    return value is None or not value.strip()
+
+
 class Builder:
     def __init__(self, student, course):
         self.student = student
@@ -40,7 +44,14 @@ class Builder:
         return self
 
     def build(self):
-        # TODO 1: kontrollo fushat dhe kanalet. Përdor ValueError.
+        if blank(self.student) or blank(self.course):
+            raise ValueError("Mungon studenti ose kursi")
+        if not self.mail and not self.sms:
+            raise ValueError("Duhet së paku një kanal")
+        if self.mail and blank(self._email):
+            raise ValueError("Mungon adresa e emailit")
+        if self.sms and blank(self._phone):
+            raise ValueError("Mungon telefoni")
         return Reservation(self.student.strip(), self.course.strip(),
                            self._email, self._phone, self.mail,
                            self.sms, self._priority)

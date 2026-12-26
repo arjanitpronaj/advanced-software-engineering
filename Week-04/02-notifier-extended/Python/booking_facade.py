@@ -1,4 +1,7 @@
 from course_service import CourseService
+from generalstorage import GeneralStorage
+from notifier import Notifier
+from payment_port import PaymentPort
 from payment_service import PaymentService
 from reservation_repository import ReservationRepository
 from reservation import Builder
@@ -6,7 +9,9 @@ from temporary_failure import TemporaryFailure
 
 
 class BookingFacade:
-    def __init__(self, notifier, course=None, payment=None, repo=None, channels=None):
+    def __init__(self, notifier: Notifier, course: CourseService = None,
+                 payment: PaymentPort = None, repo: GeneralStorage = None,
+                 channels=None):
         self.notifier = notifier
         self.course = course or CourseService("Java Advanced", 1)
         self.payment = payment or PaymentService(True)
@@ -19,8 +24,16 @@ class BookingFacade:
     def reserve(self, r):
         if isinstance(r, str):
             r = Builder(r, self.course.title).email(r).email_enabled(True).build()
-        # TODO 4: kontrollo kursin, dublikatat, kapacitetin dhe pagesën.
+        if r.course != self.course.title:
+            raise ValueError("Kursi nuk njihet")
+        if self.repo.contains(r):
+            return "ALREADY_BOOKED"
+        if not self.course.available():
+            return "FULL"
+        if not self.payment.pay():
+            return "PAYMENT_DECLINED"
         self.repo.save(r)
+        self.course.take()
         return self.notify_student(r)
 
     def notify_student(self, r):
@@ -29,7 +42,7 @@ class BookingFacade:
         try:
             if not r.mail:
                 return "SAVED_UNSENT"
-            self.notifier.send(r.email, r.course)
+            self.notifier.notify(r)
             return "PARTIAL" if r.sms else "CONFIRMED"
         except TemporaryFailure:
             return "SAVED_UNSENT"

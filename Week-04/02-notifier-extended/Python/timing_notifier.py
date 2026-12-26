@@ -7,6 +7,12 @@ class TimingNotifier(Notifier):
         self.next = next_notifier
         self.nanos = []
 
+    def recipient(self, reservation):
+        return self.next.recipient(reservation)
+
     def send(self, to, msg):
-        # TODO 5: mat edhe dështimet në nanosekonda.
-        self.next.send(to, msg)
+        start = perf_counter_ns()
+        try:
+            self.next.send(to, msg)
+        finally:
+            self.nanos.append(perf_counter_ns() - start)

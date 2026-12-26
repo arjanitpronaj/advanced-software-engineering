@@ -11,3 +11,6 @@ class MetricsNotifier(Notifier):
         self.calls += 1
         self.next.send(to, msg)
         self.successes += 1
+
+    def recipient(self, reservation):
+        return self.next.recipient(reservation)

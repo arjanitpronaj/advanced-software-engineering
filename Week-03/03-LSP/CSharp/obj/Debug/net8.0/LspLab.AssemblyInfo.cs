@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LspLab")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7eabb0a3c42642ab615585c874d44adb4cc79967")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+73858bde20583e5f320deffbc5afc5da55096f15")]
 [assembly: System.Reflection.AssemblyProductAttribute("LspLab")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LspLab")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

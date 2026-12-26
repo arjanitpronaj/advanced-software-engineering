@@ -1,4 +1,7 @@
-class ReservationRepository:
+from generalstorage import GeneralStorage
+
+
+class ReservationRepository(GeneralStorage):
     def __init__(self):
         self.rows = []
 
