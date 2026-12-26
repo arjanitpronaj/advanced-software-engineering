@@ -26,6 +26,8 @@ class Builder:
     def email(self, value):
         self._email = value
         return self
+    
+            
 
     def phone(self, value):
         self._phone = value
